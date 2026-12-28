@@ -209,5 +209,24 @@
     })();
     </script>
 
+<audio id="backgroundMusic" src="music.mp3" preload="auto" hidden></audio>
+<script>
+ document.getElementById("reveal").addEventListener("click", function () {
+   const audio = document.getElementById("backgroundMusic");
+   audio.addEventListener("ended", function () {
+     window.close();
+     const ending = document.createElement("div");
+     ending.textContent = "> Bye.";
+     ending.setAttribute("role", "status");
+     ending.style.cssText = "position:fixed;inset:0;z-index:2147483647;display:grid;place-items:center;background:#020407;color:#00ff88;font:24px monospace;transition:none;animation:none;";
+     document.body.appendChild(ending);
+     for (const element of document.body.children) {
+       if (element !== ending) element.style.setProperty("display", "none", "important");
+     }
+   }, {once: true});
+   audio.volume = 0.5;
+   audio.play().catch(function () {});
+ }, {once: true});
+</script>
 </body>
 </html>
