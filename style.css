@@ -1,0 +1,441 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=Great+Vibes&display=swap');
+
+* {
+    box-sizing: border-box;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+body {
+    margin: 0;
+    background: #000;
+    color: white;
+    overflow: hidden;
+    min-height: 100dvh;
+}
+
+/* TERMINAL */
+
+#terminal {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 85%;
+    max-width: 550px;
+    font-family: "Courier New", monospace;
+    color: #00ff88;
+    transition: opacity 0.8s ease;
+}
+
+#terminal p {
+    font-size: 16px;
+    line-height: 1.8;
+    opacity: 0;
+    transition: opacity 0.8s;
+}
+
+#terminal h1 {
+    font-size: clamp(25px, 6vw, 36px);
+    margin-top: 35px;
+    opacity: 0;
+    transition: opacity 1s;
+}
+
+#reveal {
+    background: transparent;
+    color: #00ff88;
+    border: 1px solid #00ff88;
+    padding: 14px 24px;
+    font-family: inherit;
+    font-size: 16px;
+    cursor: pointer;
+    opacity: 0;
+    transition: opacity 1s, background 0.3s;
+}
+
+#reveal:hover {
+    background: #003b22;
+}
+
+/* CONSTELLATIONS */
+
+#universe {
+    position: fixed;
+    inset: 0;
+    background: #020407;
+    transition: opacity 1.5s ease;
+    animation: fadeIn 1s ease;
+}
+
+#fibonacci {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    transition: opacity 2s ease;
+}
+
+/* MATHEMATICAL CALCULATION */
+
+#calculation {
+    position: absolute;
+    top: 2%;
+    right: 2%;
+    width: max-content;
+    max-width: 90%;
+    text-align: right;
+    font-family: "Courier New", monospace;
+    font-size: clamp(9px, 1.2vw, 12px);
+    line-height: 1.05;
+    letter-spacing: -0.3px;
+    color: #00ff88;
+    text-shadow: 0 0 4px #00ff8833;
+    white-space: pre-line;
+    z-index: 10;
+    transition: opacity 2s ease;
+}
+
+/* NARRATIVE */
+
+#narrative {
+    position: absolute;
+    bottom: 5%;
+    left: 5%;
+    width: 90%;
+    text-align: left;
+    font-family: "Courier New", monospace;
+    font-size: clamp(14px, 3.5vw, 19px);
+    color: #00ff88;
+    text-shadow: 0 0 8px #00ff8844;
+    min-height: 45px;
+    z-index: 10;
+    transition: opacity 2s ease;
+}
+
+/* CONVERGENCE */
+
+#intersection {
+    position: absolute;
+    top: 51%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-family: "Courier New", monospace;
+    font-size: clamp(35px, 8vw, 64px);
+    letter-spacing: 8px;
+    color: #00ff88;
+    text-shadow:
+        0 0 10px #00ff88,
+        0 0 30px #00ff88,
+        0 0 60px #00ff8844;
+    animation: yearAppear 2s ease;
+    z-index: 20;
+}
+
+#universe:has(#intersection:not([hidden])) #fibonacci {
+    opacity: 0.20;
+}
+
+#universe:has(#intersection:not([hidden])) #calculation {
+    opacity: 0.35;
+}
+
+#universe:has(#intersection:not([hidden])) #narrative {
+    opacity: 0.60;
+}
+
+/* NEW YEAR POSTCARD */
+
+#message {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 25px;
+    overflow-y: auto;
+    isolation: isolate;
+
+    background:
+        radial-gradient(
+            ellipse at 50% 15%,
+            #243047 0%,
+            #101522 30%,
+            #05070d 65%,
+            #000000 100%
+        );
+
+    animation: messageReveal 3s ease both;
+}
+
+/* GOLDEN STARDUST */
+
+#message::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: -1;
+
+    background-image:
+        radial-gradient(circle, #f9df9b 1px, transparent 2px),
+        radial-gradient(circle, #c9a66b 1px, transparent 2px),
+        radial-gradient(circle, #fff4d6 1.5px, transparent 3px),
+        radial-gradient(circle, #b18a49 0.7px, transparent 2px);
+
+    background-size:
+        83px 97px,
+        137px 151px,
+        193px 217px,
+        57px 71px;
+
+    background-position:
+        10px 20px,
+        45px 70px,
+        85px 30px,
+        15px 40px;
+
+    opacity: 0.35;
+    animation: stardust 5s ease-in-out infinite alternate;
+}
+
+/* SOFT GOLDEN LIGHT */
+
+#message::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: -1;
+
+    background:
+        radial-gradient(
+            ellipse at 50% 25%,
+            #d6b16b20,
+            transparent 45%
+        ),
+        radial-gradient(
+            ellipse at 0% 100%,
+            #c9a66b18,
+            transparent 40%
+        ),
+        radial-gradient(
+            ellipse at 100% 0%,
+            #c9a66b18,
+            transparent 40%
+        );
+}
+
+/* POSTCARD COMPOSITION */
+
+.personal-card {
+    position: relative;
+    width: 100%;
+    max-width: 520px;
+    padding: 15px 10px 35px;
+
+    border: none;
+    background: transparent;
+    box-shadow: none;
+
+    text-align: center;
+    font-family: "Cormorant Garamond", Georgia, serif;
+    color: #f7efdf;
+
+    animation: postcardReveal 3s ease both !important;
+}
+
+/* LARGE GOLDEN YEAR */
+
+.personal-card::before {
+    content: "2027";
+    display: block;
+
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: clamp(78px, 22vw, 140px);
+    font-weight: 300;
+    line-height: 1;
+    letter-spacing: 5px;
+
+    background: linear-gradient(
+        120deg,
+        #9b743b,
+        #f9e8ba,
+        #d4ad68,
+        #fff0c9,
+        #a67c3e
+    );
+
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+
+    filter: drop-shadow(0 0 18px #d6b16b45);
+
+    margin-bottom: 8px;
+}
+
+/* HAPPY NEW YEAR */
+
+.personal-card::after {
+    content: "H A P P Y  N E W  Y E A R";
+    display: block;
+
+    position: absolute;
+    top: clamp(94px, 26vw, 156px);
+    left: 0;
+    width: 100%;
+
+    font-family: Georgia, serif;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: #d8bc83;
+}
+
+/* DECORATIVE DIVIDER */
+
+.card-decoration {
+    color: #e6ca91;
+    font-size: 25px;
+    text-shadow: 0 0 15px #d6b16b;
+}
+
+.card-decoration:first-child {
+    margin-top: 45px;
+    margin-bottom: 20px;
+}
+
+.card-decoration:last-child {
+    margin-top: 20px;
+    font-size: 18px;
+}
+
+/* PERSONAL MESSAGE */
+
+.message-text {
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: clamp(23px, 6vw, 32px);
+    font-weight: 400;
+    line-height: 1.35;
+    margin: 22px 0;
+    color: #f7efdf;
+    opacity: 1;
+}
+
+/* CLOSING AND SIGNATURE */
+
+.closing {
+    margin-top: 30px;
+    opacity: 1;
+}
+
+.closing p {
+    font-size: 25px;
+    margin: 5px 0;
+    color: #e7d5b5;
+}
+
+.closing .signature {
+    font-family: "Great Vibes", "Segoe Script", cursive;
+    font-size: 64px;
+    font-weight: 400;
+    line-height: 1.2;
+    color: #e9cc91;
+    text-shadow: 0 0 20px #d6b16b35;
+}
+
+/* COPYRIGHT */
+
+footer {
+    position: fixed;
+    bottom: 12px;
+    left: 0;
+    width: 100%;
+    text-align: center;
+    font-family: "Courier New", monospace;
+    font-size: 9px;
+    letter-spacing: 1px;
+    color: #a18d6c;
+    opacity: 1;
+}
+
+/* ANIMATIONS */
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes yearAppear {
+    from {
+        opacity: 0;
+        filter: blur(8px);
+    }
+
+    to {
+        opacity: 1;
+        filter: blur(0);
+    }
+}
+
+@keyframes messageReveal {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes postcardReveal {
+    from {
+        filter: brightness(0.2) blur(3px);
+    }
+
+    to {
+        filter: brightness(1) blur(0);
+    }
+}
+
+@keyframes stardust {
+    from {
+        opacity: 0.20;
+    }
+
+    to {
+        opacity: 0.55;
+    }
+}
+
+/* SMALL PHONE SCREENS */
+
+@media (max-height: 750px) {
+    .personal-card {
+        padding-top: 5px;
+        padding-bottom: 30px;
+    }
+
+    .personal-card::before {
+        font-size: 80px;
+    }
+
+    .personal-card::after {
+        top: 90px;
+    }
+
+    .card-decoration:first-child {
+        margin-top: 30px;
+        margin-bottom: 10px;
+    }
+
+    .message-text {
+        font-size: 23px;
+        margin: 15px 0;
+    }
+
+    .closing {
+        margin-top: 18px;
+    }
+
+    .closing .signature {
+        font-size: 50px;
+    }
+}

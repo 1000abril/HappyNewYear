@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="robots" content="noindex, nofollow, noarchive">
+
+    <title>New Year 2027</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        #access {
+            position: fixed;
+            inset: 0;
+            background: #000;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 25px;
+            color: #00ff88;
+            font-family: "Courier New", monospace;
+            z-index: 9999;
+        }
+
+        #access h2 {
+            font-size: 20px;
+            font-weight: normal;
+            letter-spacing: 3px;
+        }
+
+        #password {
+            width: 220px;
+            padding: 14px;
+            margin: 15px 0;
+            background: transparent;
+            border: 1px solid #00ff88;
+            color: #00ff88;
+            text-align: center;
+            font-family: inherit;
+            font-size: 18px;
+            letter-spacing: 5px;
+            outline: none;
+        }
+
+        #unlock {
+            padding: 12px 30px;
+            background: transparent;
+            border: 1px solid #00ff88;
+            color: #00ff88;
+            font-family: inherit;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        #access-error {
+            font-size: 12px;
+            min-height: 20px;
+            color: #ff5555;
+        }
+    </style>
+</head>
+
+<body>
+
+    <section id="access">
+
+        <h2>ACCESS RESTRICTED</h2>
+
+        <input
+            id="password"
+            type="password"
+            inputmode="numeric"
+            placeholder="••••"
+            maxlength="4"
+            autocomplete="off"
+        >
+
+        <button id="unlock">UNLOCK</button>
+
+        <p id="access-error"></p>
+
+    </section>
+
+    <section id="terminal" hidden>
+
+        <p>&gt; Closing 2026... [OK]</p>
+
+        <p>&gt; Saving memories... [OK]</p>
+
+        <p>&gt; Initializing 2027... [OK]</p>
+
+        <h1>Happy New Year!</h1>
+
+        <button id="reveal">One last thing...</button>
+
+    </section>
+
+    <section id="universe" hidden>
+
+        <canvas id="fibonacci"></canvas>
+
+        <div id="calculation"></div>
+
+        <div id="narrative"></div>
+
+        <div id="intersection" hidden>2026</div>
+
+    </section>
+
+    <section id="message" hidden>
+
+        <article class="personal-card">
+
+            <div class="card-decoration">✧</div>
+
+            <p class="message-text" id="m1"></p>
+
+            <p class="message-text" id="m2"></p>
+
+            <div class="closing">
+
+                <p id="m3"></p>
+
+                <p class="signature" id="m4"></p>
+
+            </div>
+
+            <div class="card-decoration">✧</div>
+
+        </article>
+
+        <footer id="m5"></footer>
+
+    </section>
+
+    <script>
+    (() => {
+        const _0x = [
+            "MjAyNw==",
+            "T2YgYWxsIHRoZSB1bmV4cGVjdGVkIHRoaW5ncyAyMDI2IGJyb3VnaHQgaW50byBteSBsaWZlLCBjcm9zc2luZyBwYXRocyB3aXRoIHlvdSBhZ2FpbiB3YXMgb25lIG9mIG15IGZhdm9yaXRlcy4=",
+            "SSBob3BlIDIwMjcgaXMgYSB3b25kZXJmdWwgeWVhciBmb3IgeW91Lg==",
+            "QSBiaWcga2lzcyw=",
+            "TWF5",
+            "RGVzaWduZWQgJiBjb2RlZCBieSBNYXkgwqkgMjAyNg=="
+        ];
+
+        const _0d = n =>
+            new TextDecoder().decode(
+                Uint8Array.from(
+                    atob(_0x[n]),
+                    c => c.charCodeAt(0)
+                )
+            );
+
+        const _0e = n =>
+            document.getElementById(n);
+
+        let _0s = false;
+
+        function _0u() {
+
+            if (_0s) return;
+
+            const p = _0e("password");
+
+            if (p.value === _0d(0)) {
+
+                _0s = true;
+
+                for (let i = 1; i <= 5; i++) {
+                    _0e("m" + i).textContent = _0d(i);
+                }
+
+                p.value = "";
+
+                _0e("access").hidden = true;
+                _0e("terminal").hidden = false;
+
+                const s = document.createElement("script");
+
+                s.src = "script.js";
+
+                document.body.appendChild(s);
+
+            } else {
+
+                _0e("access-error").textContent =
+                    "> Incorrect password.";
+
+                p.value = "";
+                p.focus();
+            }
+        }
+
+        _0e("unlock").addEventListener("click", _0u);
+
+        _0e("password").addEventListener("keydown", e => {
+            if (e.key === "Enter") _0u();
+        });
+
+    })();
+    </script>
+
+</body>
+</html>
