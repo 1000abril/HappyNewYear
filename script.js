@@ -293,29 +293,39 @@ function typeText(text){
 }
 
 function updateCalculation(t){
-    let text='';
+    let text = '';
 
-    for(const n of _0xt){
-        if(t>=n/18){
-            text+='F('+n+') = '+_0xf[n]+'\n';
-        }
-    }
+    if(t >= 5/18)
+        text += 'F(5) = 5\n';
 
-    if(t>=17/18){
-        text+='\ndy/dt = Σ F(n)\n';
-        text+='y(0) = 0\n';
-        text+='y(t) = t · Σ F(n)\n';
+    if(t >= 7/18)
+        text += 'F(7) = 13\n';
 
-        if(t<1){
-            text+='\ny(t) = '+_0xd(t).toFixed(2);
-        }
-    }
+    if(t >= 9/18)
+        text += 'F(9) = 34\n';
 
-    if(t>=1){
-        text+='\ny(1) = '+_0xd(1);
-    }
+    if(t >= 0.56)
+        text += '\ndy/dt = Σ F(n)\n';
 
-    calculation.textContent=text;
+    if(t >= 0.67)
+        text += 'y(0) = 0\n';
+
+    if(t >= 14/18)
+        text += 'F(14) = 377\n';
+
+    if(t >= 0.85)
+        text += 'y(t) = t · Σ F(n)\n';
+
+    if(t >= 17/18)
+        text += 'F(17) = 1597\n';
+
+    if(t >= 0.95 && t < 1)
+        text += '\ny(t) = ' + _0xd(t).toFixed(2);
+
+    if(t >= 1)
+        text += '\ny(1) = ' + _0xd(1);
+
+    calculation.textContent = text;
 }
 
 function drawFlash(elapsed){
