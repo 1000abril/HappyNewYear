@@ -37,7 +37,8 @@ const _0xr = _0xt.reduce((a,b)=>a+_0xf[b],0);
 let W=0,H=0,stars=[],paths=[],labels=[];
 let typingTimer,animationId,finished=false;
 
-const duration=22000;
+const duration=16000;
+const finaleDuration=3200;
 
 function _0xd(t){
     return _0xr*t;
@@ -292,92 +293,57 @@ function typeText(text){
     },55);
 }
 
-function updateCalculation(t){
-    let text = '';
-
-    if(t >= 5/18)
-        text += 'F(5) = 5\n';
-
-    if(t >= 7/18)
-        text += 'F(7) = 13\n';
-
-    if(t >= 9/18)
-        text += 'F(9) = 34\n';
-
-    if(t >= 0.56)
-        text += '\ndy/dt = Σ F(n)\n';
-
-    if(t >= 0.67)
-        text += 'y(0) = 0\n';
-
-    if(t >= 14/18)
-        text += 'F(14) = 377\n';
-
-    if(t >= 0.85)
-        text += 'y(t) = t · Σ F(n)\n';
-
-    if(t >= 17/18)
-        text += 'F(17) = 1597\n';
-
-    if(t >= 0.95 && t < 1)
-        text += '\ny(t) = ' + _0xd(t).toFixed(2);
-
-    if(t >= 1)
-        text += '\ny(1) = ' + _0xd(1);
-
-    calculation.textContent = text;
+function updateCalculation(t, after=0){
+    const rows=['dy/dt = F(5) + F(7) +', '        F(9) + F(14) + F(17)', 'y(0) = 0', ''];
+    for(const n of _0xt){
+        if(t>=n/18) rows.push(`F(${n}) = ${_0xf[n]}`);
+    }
+    if(t>=17/18) rows.push('', 'y(1) = ∫₀¹ (5 + 13 + 34', '       + 377 + 1597) dt', 'y(1) = 2026');
+    const text=rows.join('\n');
+    if(calculation.dataset.last===text)return;
+    calculation.dataset.last=text;
+    calculation.textContent=text;
 }
 
 function drawFlash(elapsed){
-    const x=W*0.5;
-    const y=H*0.51;
-    const r=45+elapsed*0.025;
-    const a=Math.max(0.08,1-elapsed/3500);
-
-    const g=ctx.createRadialGradient(
-        x,y,0,x,y,r
-    );
-
-    g.addColorStop(0,'rgba(255,255,255,'+a+')');
-    g.addColorStop(0.3,'rgba(0,255,136,0.25)');
-    g.addColorStop(1,'rgba(0,255,136,0)');
-
+    if(elapsed>1400)return;
+    const x=W*0.5,y=H*0.51;
+    const r=20+elapsed*0.12;
+    const a=Math.max(0,1-elapsed/1400);
+    const g=ctx.createRadialGradient(x,y,0,x,y,r);
+    g.addColorStop(0,`rgba(255,255,255,${a})`);
+    g.addColorStop(0.25,`rgba(220,245,255,${a*0.65})`);
+    g.addColorStop(1,'rgba(220,245,255,0)');
     ctx.fillStyle=g;
     ctx.fillRect(x-r,y-r,r*2,r*2);
 }
 
 function finishAnimation(){
     if(finished)return;
-
     finished=true;
-
-    updateCalculation(1);
     typeText('An unexpected coincidence.');
-
-    setTimeout(()=>{
-        intersection.textContent=_0xd(1);
-        intersection.hidden=false;
-    },1000);
-
-    setTimeout(()=>{
-        universe.style.opacity='0';
-    },2500);
-
+    intersection.textContent=String(_0xr);
+    intersection.hidden=false;
+    intersection.style.opacity='1';
+    intersection.style.zIndex='10';
+    intersection.animate([{opacity:0},{opacity:1}],{duration:850,fill:'both',easing:'ease-out'});
+    for(const el of [canvas,narrative]){
+        el.style.transition='opacity 1000ms ease';
+        el.style.opacity='0.15';
+    }
+    calculation.style.transition='opacity 700ms ease';
+    setTimeout(()=>{calculation.style.opacity='0.15';},1100);
+    setTimeout(()=>{universe.style.opacity='0';},1900);
     setTimeout(()=>{
         cancelAnimationFrame(animationId);
         universe.hidden=true;
-
-        message.querySelectorAll(
-            '.personal-card, .message-text, .closing, footer'
-        ).forEach(el=>{
+        message.querySelectorAll('.personal-card, .message-text, .closing, footer').forEach(el=>{
             el.style.animation='none';
             el.style.opacity='1';
             el.style.transform='none';
         });
-
         message.hidden=false;
-
-    },4000);
+    },finaleDuration);
 }
 
 function startAnimation(){
@@ -435,15 +401,15 @@ function startAnimation(){
 
     setTimeout(()=>{
         typeText('Somewhere in the sequence...');
-    },8500);
+    },6500);
 
     const start=performance.now();
 
-    setTimeout(finishAnimation,duration);
+    intersection.hidden=true;
 
     function animate(now){
         const elapsed=Math.max(0,now-start);
-        const progress=Math.min(elapsed/duration,1);
+        const progress=elapsed<14000 ? (elapsed/14000)*(17/18) : Math.min(1,17/18+(elapsed-14000)/2000/18);
 
         drawStars();
 
@@ -452,14 +418,14 @@ function startAnimation(){
         }
 
         drawLabels(progress);
-        updateCalculation(progress);
+        updateCalculation(progress,Math.max(0,elapsed-duration));
 
         if(progress>=1){
             drawFlash(elapsed-duration);
             finishAnimation();
         }
 
-        if(elapsed<duration+4000){
+        if(elapsed<duration+finaleDuration){
             animationId=requestAnimationFrame(animate);
         }
     }
