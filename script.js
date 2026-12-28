@@ -14,6 +14,52 @@ message = _0x1a('message');
 
 button.disabled = true;
 
+// Make the final action unmistakably interactive, without extra instructions.
+const revealStyle = document.createElement('style');
+revealStyle.textContent = `
+#terminal #reveal {
+    display: block !important;
+    position: relative !important;
+    align-self: flex-end !important;
+    margin: 24px 0 12px auto !important;
+    width: max-content !important;
+    max-width: 100%;
+    min-height: 48px;
+    padding: 12px 20px !important;
+    box-sizing: border-box;
+    border: 2px solid #80ffab !important;
+    border-radius: 8px !important;
+    background: #35e879 !important;
+    color: #07190e !important;
+    font-weight: bold !important;
+    cursor: pointer;
+    box-shadow: 0 4px 0 #167c3d, 0 0 14px #35e87966;
+    text-shadow: none !important;
+    transform: none !important;
+}
+#terminal #reveal:not(:disabled) {
+    animation: revealGlow 1.8s ease-in-out infinite;
+}
+#terminal #reveal:not(:disabled):active {
+    animation: none;
+    transform: translateY(3px) !important;
+    box-shadow: 0 1px 0 #167c3d;
+}
+@keyframes revealGlow {
+    0%, 100% { box-shadow: 0 4px 0 #167c3d, 0 0 8px #35e87955; }
+    50% { box-shadow: 0 4px 0 #167c3d, 0 0 24px #35e879cc; }
+}
+@media (prefers-reduced-motion: reduce) {
+    #terminal #reveal:not(:disabled) { animation: none; }
+}
+`;
+document.head.appendChild(revealStyle);
+const revealArrow = document.createElement('span');
+revealArrow.setAttribute('aria-hidden', 'true');
+revealArrow.textContent = '  →';
+button.appendChild(revealArrow);
+
+
 lines.forEach((p,i) => {
     setTimeout(() => p.style.opacity = '1', 700+i*1500);
 });
